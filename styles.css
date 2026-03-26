@@ -1,0 +1,9 @@
+.books_table {
+  border-collapse: collapse;
+}
+
+.books_table th,
+.books_table td {
+  border: 1px solid black;
+  padding: 0px 12px;
+}

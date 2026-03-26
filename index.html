@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <h1>My books</h1>
+
+    <table class="books_table">
+      <thead>
+        <tr>
+          <th id="title">Title</th>
+          <th id="author">Author</th>
+          <th id="pages">Pages</th>
+          <th id="read">Read</th>
+        </tr>
+      </thead>
+
+      <tbody class="tbody"></tbody>
+    </table>
+
+    <h2>Enter your new book details here</h2>
+    <form class="bookForm" action="example.com/path" method="post">
+      <label for="title_input">Title</label>
+      <input type="text" id="title_input" />
+      <label for="auth_input">Author</label>
+      <input type="text" id="auth_input" />
+      <label for="pages_input">Pages</label>
+      <input type="number" id="pages_input" />
+
+      <label for="read_YN">Read book</label>
+      <select id="read_YN" name="ReadYN">
+        <option value="Read">Read</option>
+        <option value="Not read">Not read</option>
+      </select>
+
+      <button class="btn" type="submit">Submit new book</button>
+    </form>
+    <script src="javascript.js"></script>
+  </body>
+</html>
