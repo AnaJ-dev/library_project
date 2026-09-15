@@ -1,38 +1,36 @@
+
 //stores all books
 
 let myLibrary = [];
 
 
 
+class Book {
+    constructor(title, author, pages, haveRead) {
+        this.title = title;
+        this.author = author;
+        this.pages = pages;
+        this.haveRead = haveRead;
+        this.id = crypto.randomUUID()
 
-//generate a book
-function Book(title, author, pages, haveRead) {
-    this.title = title;
-    this.author = author;
-    this.pages = pages;
-    this.haveRead = haveRead;
-    this.id = crypto.randomUUID()
-}
-//proto info not!! stored inside each book object - this info only separately in proto only.
-Book.prototype.info = function () {
-    return `${this.title} by ${this.author}, ${this.pages}, ${this.haveRead}`;
-
-};
-Book.prototype.toggleRead = function () {
-    if (this.haveRead === 'Read') {
-        this.haveRead = 'Not read';
-    } else if (this.haveRead === 'Not read') {
-        this.haveRead = 'Read';
     }
-};
 
+    info() {
+        return `${this.title} by ${this.author}, ${this.pages}, ${this.haveRead}`;
+    }
 
+    toggleRead() {
+        if (this.haveRead === 'Read') {
+            this.haveRead = 'Not read';
+        } else if (this.haveRead === 'Not read') {
+            this.haveRead = 'Read';
+        }
+
+    }
+}
 
 const book1 = new Book("The Hobbit", "J.R.R. Tolkien", 300, "Not read");
 const book2 = new Book("Some other book", "R.R", 245, "Read");
-
-
-
 
 
 
@@ -53,22 +51,21 @@ function buildTable() {
 
     for (const el of myLibrary) {
         let createRows = booksDisplay.insertRow() //tr
-        console.log(createRows)
 
         let addTitle = createRows.insertCell() //td
-        let bTitle = addTitle.innerText = el.title
+        addTitle.innerText = el.title
 
 
         let addAuthor = createRows.insertCell() //td
-        let bAuth = addAuthor.innerText = el.author
+        addAuthor.innerText = el.author
 
 
         let addPages = createRows.insertCell() //td
-        let bPages = addPages.innerText = el.pages
+        addPages.innerText = el.pages
 
 
         let addRead = createRows.insertCell() //td
-        let bRead = addRead.innerText = el.haveRead
+        addRead.innerText = el.haveRead
 
         //curent element ID
         let bookIdea = el.id
@@ -86,7 +83,6 @@ function buildTable() {
             for (let i = 0; i < myLibrary.length; i++) {
                 if (bookIdea === myLibrary[i].id) {
                     myLibrary.splice(i, 1)
-                    console.log(myLibrary)
                     buildTable()
                     break
                 }
@@ -120,15 +116,20 @@ function buildTable() {
 
 }
 
-
 buildTable()
+
+
+
 
 let bookForm = document.querySelector('.bookForm')
 let btnClick = document.querySelector('.btn')
+let title_input = document.querySelector('#title_input')
+let auth_input = document.querySelector('#auth_input')
+let pages_input = document.querySelector('#pages_input')
+let read_YN = document.querySelector('#read_YN')
 
 bookForm.addEventListener('submit', (e) => {
     e.preventDefault()
-
 
 
     let titleVal = title_input.value
@@ -140,10 +141,39 @@ bookForm.addEventListener('submit', (e) => {
     let readStatus = read_YN.value
 
 
+    title_input.setCustomValidity('')
+    auth_input.setCustomValidity('')
+    pages_input.setCustomValidity('')
+    read_YN.setCustomValidity('')
 
 
+    if (title_input.validity.valueMissing) {
+        title_input.setCustomValidity('The title must be filled!')
+        title_input.reportValidity()
+        return
+    }
 
-    console.log(titleVal, authVal, pagesNr, readStatus)
+    if (auth_input.validity.valueMissing) {
+        auth_input.setCustomValidity('The author name must be filled!')
+        auth_input.reportValidity();
+
+        return
+    }
+
+    if (pages_input.validity.valueMissing) {
+        pages_input.setCustomValidity('The pages field must be filled!')
+        pages_input.reportValidity();
+
+        return
+    }
+
+    if (read_YN.validity.valueMissing) {
+        read_YN.setCustomValidity('The read status must be filled!')
+        read_YN.reportValidity();
+
+        return
+    }
+
 
     let passValsContructor = new Book(titleVal, authVal, pagesNr, readStatus)
     addBookToLibrary(passValsContructor)
